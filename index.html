@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BhumiSathi Office — prototype</title>
+<meta name="description" content="Static clickable prototype: automating land-office paperwork in Bangladesh — Bangla deed reading, automatic rule checks, and a three-office approval workflow." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="ribbon">প্রোটোটাইপ · স্ট্যাটিক মকআপ · নমুনা তথ্য — Static mockup with sample data (Aethermind 2026, Round 1)</div>
+<header class="top">
+  <a href="#home" class="brand"><span class="logo" aria-hidden="true">ভূ</span><span><b>ভূমিসাথী অফিস</b><small>BhumiSathi Office</small></span></a>
+  <nav aria-label="Screens">
+    <a href="#home">হোম</a>
+    <a href="#desk">ডেস্ক</a>
+    <a href="#track">ট্র্যাক</a>
+    <a href="#dashboard">ড্যাশবোর্ড</a>
+    <a href="#ask">সাথী</a>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home" class="screen">
+  <div class="hero">
+    <p class="chip">শিল্প ও প্রতিষ্ঠানের অটোমেশন · Industry &amp; Enterprise Automation</p>
+    <h1>ভূমি অফিসের কাগজের কাজ — এখন স্বয়ংক্রিয়</h1>
+    <p class="lead">দলিলের ছবি থেকে তথ্য পড়া, নিয়ম যাচাই আর তিন অফিসের অনুমোদন — এক জায়গায়, বাংলায়। দালালের দরকার নেই।</p>
+    <p class="lead en">Land offices still check deeds, ownership shares and land tax on paper. BhumiSathi Office reads Bangla deeds automatically, runs the rule checks, and moves each case through the three offices — visible to the citizen at every step.</p>
+    <div class="cta">
+      <a class="btn primary" href="#desk">▶ অফিসারের ডেস্ক দেখুন</a>
+      <a class="btn" href="#track">নাগরিকের ট্র্যাকিং</a>
+    </div>
+  </div>
+  <div class="grid3">
+    <article class="card"><h3>📄 দলিল পড়া (বাংলা OCR)</h3><p>ছবি থেকে দলিল নং, বিক্রেতা, ক্রেতা, দাগ ও পরিমাণ আপনাআপনি।</p><p class="en">Bangla deed photo → structured fields.</p></article>
+    <article class="card"><h3>✅ নিয়ম যাচাই</h3><p>বিক্রয়যোগ্য অংশ, ভূমি কর, মামলা, বন্ধক — রেকর্ডের সাথে মিলিয়ে।</p><p class="en">Share, tax, court-case and mortgage checks against the records.</p></article>
+    <article class="card"><h3>🏛️ তিন অফিসের কর্মপ্রবাহ</h3><p>সাব-রেজিস্ট্রার → ইউনিয়ন ভূমি অফিস → এসি ল্যান্ড, প্রতিটি ধাপ দৃশ্যমান।</p><p class="en">A fixed order no office can skip.</p></article>
+  </div>
+  <div class="stats">
+    <div><b>৮০%</b><span>দেওয়ানি মামলা জমি নিয়ে</span><small>of civil cases are land disputes</small></div>
+    <div><b>৪টি</b><span>জরিপে ছড়ানো রেকর্ড</span><small>surveys hold one plot's record</small></div>
+    <div><b>৩টি</b><span>অফিস ঘুরে নামজারি</span><small>offices for one mutation</small></div>
+  </div>
+</section>
+
+<!-- OFFICER DESK -->
+<section id="desk" class="screen">
+  <h2>অফিসারের ডেস্ক — সাব-রেজিস্ট্রার <small>Officer desk · step 1 of 3</small></h2>
+  <ol class="steps" id="deskSteps">
+    <li data-s="1" class="on">১. দলিলের ছবি</li><li data-s="2">২. তথ্য পড়া</li><li data-s="3">৩. নিয়ম যাচাই</li><li data-s="4">৪. অনুমোদন</li>
+  </ol>
+  <div class="panel" id="p1">
+    <div class="drop" id="drop">
+      <div class="deed" aria-hidden="true">
+        <p class="deed-h">সাফ কবলা দলিল</p>
+        <p>দলিল নং ৫০০১/২০২৬ · সাটুরিয়া সাব-রেজিস্ট্রি অফিস</p>
+        <p>বিক্রেতা: মোঃ রহিম উদ্দিন · ক্রেতা: জামাল মিয়া</p>
+        <p>মৌজা নয়াপাড়া, দাগ ১৪৫, পরিমাণ ১০ শতক</p>
+      </div>
+      <p>নমুনা দলিলের ছবি (কাল্পনিক) <span class="en">Sample deed photo (fictional)</span></p>
+      <button class="btn primary" data-go="2">এই ছবিটি পড়ুন →</button>
+    </div>
+  </div>
+  <div class="panel hidden" id="p2">
+    <p class="reading" id="reading">পড়া হচ্ছে… <span class="en">Reading the deed…</span></p>
+    <dl class="fields hidden" id="fields">
+      <div><dt>দলিল নং</dt><dd>৫০০১/২০২৬</dd></div>
+      <div><dt>নিবন্ধনের তারিখ</dt><dd>২৮ নভেম্বর ২০২৬</dd></div>
+      <div><dt>বিক্রেতা</dt><dd>মোঃ রহিম উদ্দিন</dd></div>
+      <div><dt>ক্রেতা</dt><dd>জামাল মিয়া</dd></div>
+      <div><dt>মৌজা / দাগ</dt><dd>নয়াপাড়া / ১৪৫</dd></div>
+      <div><dt>পরিমাণ</dt><dd>১০ শতক</dd></div>
+    </dl>
+    <button class="btn primary hidden" id="toChecks" data-go="3">রেকর্ডের সাথে মেলান →</button>
+  </div>
+  <div class="panel hidden" id="p3">
+    <ul class="checks">
+      <li class="ok">✓ দলিল নিবন্ধন বইয়ে আছে <span class="en">Deed is in the registration book</span></li>
+      <li class="ok">✓ বিক্রেতার বিক্রয়যোগ্য অংশ ১০ শতক — যথেষ্ট <span class="en">Seller had 10 dec sellable — enough</span></li>
+      <li class="ok">✓ দাগে কোনো চলমান মামলা নেই <span class="en">No pending court case</span></li>
+      <li class="ok">✓ ভূমি উন্নয়ন কর ২০২৬-২৭ পর্যন্ত পরিশোধিত <span class="en">Land tax paid through 2026-27</span></li>
+      <li class="warn">! একই জমি ১৫ শতক বিক্রির আগের চেষ্টা আটকানো হয়েছিল <span class="en">An earlier attempt to sell 15 dec of the same land was blocked</span></li>
+    </ul>
+    <label class="confirm"><input type="checkbox" id="confirm" /> আমি মূল দলিল তল্লাশি বইয়ের সাথে মিলিয়ে দেখেছি। <span class="en">I matched the original deed with the search book.</span></label>
+    <button class="btn primary" id="approve" data-go="4" disabled>✓ অনুমোদন — ইউনিয়ন ভূমি অফিসে পাঠান</button>
+  </div>
+  <div class="panel hidden" id="p4">
+    <p class="done">✓ ধাপ ১/৩ সম্পন্ন — মামলাটি ইউনিয়ন ভূমি অফিসে পাঠানো হয়েছে। <span class="en">Step 1/3 done — sent to the Union Land Office.</span></p>
+    <a class="btn" href="#track">নাগরিক কী দেখছেন →</a>
+    <button class="btn" data-go="1">আবার দেখুন</button>
+  </div>
+</section>
+
+<!-- CITIZEN TRACKING -->
+<section id="track" class="screen">
+  <h2>নাগরিকের ট্র্যাকিং — নামজারি MUT-2026-0003 <small>Citizen view</small></h2>
+  <ol class="chain">
+    <li class="done"><b>ধাপ ১ · সাব-রেজিস্ট্রার</b><span>দলিল যাচাই — অনুমোদিত</span><small>Deed checked — approved</small></li>
+    <li class="now"><b>ধাপ ২ · ইউনিয়ন ভূমি অফিস</b><span>মাঠে দখল ও ভূমি কর যাচাই — চলছে</span><small>Possession and tax check — in progress</small></li>
+    <li><b>ধাপ ৩ · এসি ল্যান্ড</b><span>শুনানি ও চূড়ান্ত আদেশ</span><small>Hearing and final order</small></li>
+  </ol>
+  <p class="note">🛡️ দালালের দরকার নেই: ফি অনলাইনে নির্ধারিত (৳১,১৭০), প্রতিটি ধাপ আপনি এখানেই দেখছেন, আর কোনো অফিস নিজের পালার আগে কাজ করতে পারে না। কেউ টাকা চাইলে এখানেই অভিযোগ করুন।<br /><span class="en">No middleman needed: fixed fees online, every step visible, no office can act out of turn. Report anyone who asks for money.</span></p>
+  <button class="btn" id="complain">⚠ অভিযোগ করুন</button>
+  <p class="done hidden" id="complained">অভিযোগ গ্রহণ করা হয়েছে (বেনামি)। AC Land অফিস ৭ দিনের মধ্যে জানাবে। <span class="en">Complaint received (anonymous).</span></p>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="screen">
+  <h2>উপজেলা ড্যাশবোর্ড — সাটুরিয়া, মানিকগঞ্জ <small>Upazila dashboard (sample)</small></h2>
+  <div class="tiles">
+    <div><b>১২</b><span>সাব-রেজিস্ট্রারের কাছে</span></div>
+    <div><b>৭</b><span>ইউনিয়ন ভূমি অফিসে</span></div>
+    <div><b>৫</b><span>এসি ল্যান্ডের কাছে</span></div>
+    <div class="red"><b>৩</b><span>দ্বিতীয় বিক্রি আটকানো</span></div>
+  </div>
+  <div class="bars" aria-label="Average days per office (sample)">
+    <p>গড় সময় (দিন) <span class="en">Average days per office</span></p>
+    <div class="bar"><span>সাব-রেজিস্ট্রার</span><i style="--w:20%">১.২</i></div>
+    <div class="bar"><span>ইউনিয়ন ভূমি</span><i style="--w:45%">৩.৪</i></div>
+    <div class="bar"><span>এসি ল্যান্ড</span><i style="--w:70%">৬.১</i></div>
+    <p class="en">Before: 45–90 days on paper · Target: 28 days, tracked per office.</p>
+  </div>
+</section>
+
+<!-- ASK SATHI -->
+<section id="ask" class="screen">
+  <h2>সাথী — নাগরিকের জন্য বাংলা ভয়েস সহকারী <small>The citizen's front door (planned)</small></h2>
+  <button class="mic" id="mic" aria-label="Ask by voice">🎤</button>
+  <p class="en center">Tap to see a sample conversation (static mockup — no AI in Round 1).</p>
+  <div class="talk hidden" id="talk">
+    <p class="q">“একশো পঁয়তাল্লিশ নম্বর দাগের জমি কেনা নিরাপদ?”</p>
+    <p class="a">আপনি কি ১৪৫ নম্বর দাগ বলেছেন? ঠিক আছে? → হ্যাঁ<br />🔴 <b>লাল: ঝুঁকিপূর্ণ।</b> রহিম উদ্দিনের ২০ শতকের মধ্যে ১০ শতক বায়না ও ১০ শতক বিক্রি হয়ে গেছে — বিক্রয়যোগ্য অংশ নেই। <i>সূত্র: ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন ২০২৩, ধারা ৪</i></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Team ByteMates · Aethermind 2026 · Category 2.5 Industry &amp; Enterprise Automation · SDG 16.5, 16.6 (1.4)</p>
+  <p>All names, plots and numbers are fictional. Not a government website.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
