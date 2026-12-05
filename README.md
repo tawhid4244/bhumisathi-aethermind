@@ -30,12 +30,14 @@ sell "speed" and where the same land gets sold twice.
 
 | Screen | What it shows |
 |---|---|
-| **Officer desk** | A Bangla deed photo → fields read automatically (deed no., seller, buyer, plot, area) → rule checks against the records (sellable share, land tax, court cases, mortgages) → the officer confirms the in-person check → forwards to the next office |
-| **Citizen tracking** | The three offices in a fixed order, each step visible, fixed online fees, a one-tap anonymous complaint |
-| **Upazila dashboard** | Cases waiting per office, average days per office, double sales blocked |
-| **Sathi** | The citizen's Bangla voice front door (sample conversation) |
+| **Plot check** | Type a plot number (Bangla or English digits) → traffic-light verdict, share ledger bar, rule checks, title chain across the CS/SA/RS/BS surveys, the law section, read-aloud in Bangla |
+| **Officer desk** | Three office tabs with case queues. Sub-Registrar: a deed is scanned → fields read with confidence → rule checks → the officer ticks the in-person check → approve and forward. A deed that sells more than the seller owns is **blocked** and returned |
+| **Citizen tracking** | The three offices in a fixed order (updates as the officer approves), event timeline, fixed online fees (৳1,170), one-tap anonymous complaint |
+| **Upazila dashboard** | Cases per office, double sales blocked, completions, complaints; average days per office; union filter; live activity feed; overdue cases with a reminder button |
+| **Sathi** | Bangla chat with voice button: confirms the plot number back ("did you say 145?") before answering; fees, application status, what to do if asked for a bribe |
 
-All names, plots and numbers in the prototype are fictional.
+The prototype runs entirely in the browser on fixed sample data (progress is kept in `localStorage`;
+"↺ শুরু থেকে দেখুন" in the footer resets it). All names, plots and numbers in the prototype are fictional.
 
 ## Planned architecture (to be built 11–20 December)
 
@@ -63,6 +65,7 @@ verified land report when they take land as loan collateral (B2B). Pilot: one up
 | **ChatGPT (OpenAI)** | Planning and research |
 | **Google Fonts** (Hind Siliguri, IBM Plex Sans) | Typography in the prototype |
 | **GitHub Pages** | Hosting the static prototype |
+| **Web Speech API** (built into the browser) | Read-aloud of answers in the prototype |
 
 ## Prior work (disclosed openly)
 
